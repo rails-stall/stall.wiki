@@ -39,3 +39,31 @@ Stall.configure do |config|
   # ...
 end
 ```
+
+### Loading prices from a CSV file
+
+Stall comes from an abstract calculator class that handles a specific CSV format to store shipping fees depending on total order weight (rows) and target country (columns).
+
+The CSV should contain comma separated [ISO-3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country codes (as provided by the `country_select` gem for example) in each top-row cells and max order weight in the first column cells.
+
+The CSV will look like the following :
+
+|   | "FR,GB,DE" | "US,MX" |
+|---|------------|---------|
+| 1 | 5 | 10 |
+| 2 | 10 | 20 |
+| 5 | 15 | 30 |
+| 10 | 30 | 40 |
+| 100 | 40 | 100 |
+
+Your calculator should subclass `Stall::Shipping::CountryWeightTableCaclulator` and implement at least the `#load_data` method returning a string with a CSV contents. The calculator will parse the CSV with ruby's standard `csv` lib.
+
+```ruby
+class MyCSVCalculator < Stall::Shipping::CountryWeightTableCaclulator
+  def load_data
+    File.read(Rails.root.join('vendor/shipping_prices.csv'))
+  end
+end
+```
+
+Any country that is not in the list will not be available for this shipping method.
