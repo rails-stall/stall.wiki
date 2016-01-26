@@ -82,3 +82,18 @@ class InformationsCheckoutStep < Stall::Checkout::InformationsCheckoutStep
   end
 end
 ```
+
+## Injecting dependencies into steps
+
+In the `config/initializers/stall.rb` initializer :
+
+```ruby
+Stall.configure do |config|
+  config.steps_initialization do |step|
+    # Add the `current_user` in all steps
+    step.inject(:current_user, current_user)
+    # Only inject the client ip address in the :some step :
+    step.inject(:ip, request.remote_ip) if AuthenticationCheckoutStep === step
+  end
+end
+```
