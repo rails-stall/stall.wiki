@@ -67,6 +67,13 @@ class DefaultCheckoutWizard < Stall::Checkout::Wizard
 end
 ```
 
+### Accessing controller data from the steps
+
+When in the checkout process, the steps have access to the following controller-bound variables : `session`, `request` and `flash`.
+
+The steps are not controllers, but often you need to access some specific data which is request-bound, or pass user flash messages to describe error reasons or success messages.
+
+
 ## Customizing existing steps code
 
 You can override existing steps code by subclassing them in your app, Stall will find your step instead of the lib's one.
@@ -92,8 +99,6 @@ Stall.configure do |config|
   config.steps_initialization do |step|
     # Add the `current_user` in all steps
     step.inject(:current_user, current_user)
-    # Only inject the client ip address in the :some step :
-    step.inject(:ip, request.remote_ip) if AuthenticationCheckoutStep === step
   end
 end
 ```
