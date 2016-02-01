@@ -141,7 +141,8 @@ end
 
 ## Injecting dependencies into steps
 
-In the `config/initializers/stall.rb` initializer :
+In addition to the [default controller data injected into the step](#accessing-controller-data-from-the-steps), you may want to inject other specific informations, like, for instance, the current_user.
+You can do this by using the `config.steps_initialization` hook in your `config/initializers/stall.rb` initializer :
 
 ```ruby
 Stall.configure do |config|
