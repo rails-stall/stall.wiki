@@ -69,7 +69,7 @@ end
 
 ### Accessing controller data from the steps
 
-When in the checkout process, the steps have access to the following controller-bound variables : `session`, `request` and `flash`.
+When in the checkout process, the steps have access to the following controller-bound variables : `params`, `session`, `request` and `flash`.
 
 The steps are not controllers, but often you need to access some specific data which is request-bound, or pass user flash messages to describe error reasons or success messages.
 
