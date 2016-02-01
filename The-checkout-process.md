@@ -73,6 +73,55 @@ When in the checkout process, the steps have access to the following controller-
 
 The steps are not controllers, but often you need to access some specific data which is request-bound, or pass user flash messages to describe error reasons or success messages.
 
+### Validating data in the step
+
+Often, you'll want to avoid adding to much validations in the cart or its associated models.  
+Validations are often contextual to the current step and should be written for each step.
+
+You can add such step-specific validations to the cart by using the `validations` macro in your step :
+
+```ruby
+class MyStep < Stall::Checkout::Step
+  validations do
+    validates :customer, presence: true
+  end
+end
+```
+
+If you need to validate nested models, you can use the `.nested` method inside the `validations` block. Note that this works for single and collection relations :
+
+```ruby
+class MyStep < Stall::Checkout::Step
+  validations do
+    nested :customer do
+      validates :email, presence: true
+    end
+
+    nested :addresses do
+      validates :city, presence: true
+    end
+  end
+end
+```
+
+You can also use custom validations by adding a validation method to : the validations block, the step class or the cart object itself.  
+Note that the preferred way is inside the step class, in a private method, which is more readable.
+
+```ruby
+class MyStep < Stall::Checkout::Step
+  validations do
+    validate :customer_is_authorized
+  end
+  
+  private
+
+  def date_is_future
+    unless check_customer_authorization_here
+      cart.errors(:customer, 'not authorized to place orders') 
+    end
+  end
+end
+```
 
 ## Customizing existing steps code
 
