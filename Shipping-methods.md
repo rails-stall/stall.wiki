@@ -1,11 +1,5 @@
 To handle shipping fees in your app, there are existing shippings methods with associated calculators, but you can also create your own easily.
 
-Once you have the shipping calculator, you only need to create a `ShippingMethod` in your database :
-
-```ruby
-irb :001> Stall::ShippingMethod.create!(name: 'My shipping method', identifier: 'my_shipping_method')
-```
-
 ## Existing calculators
 
 - [Colissimo](https://github.com/rails-stall/stall-colissimo)
