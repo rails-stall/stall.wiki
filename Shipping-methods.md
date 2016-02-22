@@ -30,15 +30,18 @@ end
 
 > **Note** : Inside the class you have access to the current `cart`, and the `config` property which is the `Stall::ShippingMethod` model instance. 
 
-Require it in the stall initializer :
+The add it in the stall initializer :
 
 ```
-require 'my-shipping-calculator`
+# If the class is not in your app's autoload_paths, require it
+require 'my_shipping_calculator`
 
 Stall.configure do |config|
-  # ...
+  config.shipping.register_calculator :my_shipping_calculator, 'MyShippingCalculator'
 end
 ```
+
+Restart your server and you should be able to access the shipping method.
 
 ### Loading prices from a CSV file
 
