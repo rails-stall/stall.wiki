@@ -18,7 +18,7 @@ end
 
 The add it in the stall initializer :
 
-```
+```ruby
 # If the class is not in your app's autoload_paths, require it
 require 'my_payment_gateway`
 
