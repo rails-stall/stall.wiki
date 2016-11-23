@@ -9,7 +9,7 @@ If no existing gateway cover your needs, you can create your own.
 
 ## Creating your own
 
-Create a `Stall::Shipping::Calculator` subclass in your app's `lib/` folder, which defined two methods : `#available_for?(address)` and `#price` :
+Create a `Stall::Payments::Gateway` subclass in your app's `lib/` folder, and implement the needed interface. This interface is not straightforward for now. It will be enhanced and documented as soon as possible, but for now, you can look at the existing implementations listed above.
 
 ```ruby
 class MyPaymentGateway < Stall::Payments::Gateway
