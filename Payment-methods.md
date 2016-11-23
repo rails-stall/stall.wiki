@@ -5,6 +5,7 @@ If no existing gateway cover your needs, you can create your own.
 ## Existing payment gateways
 
 - [CM-CIC](https://github.com/rails-stall/stall-cmcic)
+- [Authorize.net](https://github.com/rails-stall/stall-authorize_dot_net)
 
 ## Creating your own
 
