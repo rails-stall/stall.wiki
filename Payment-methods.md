@@ -23,7 +23,7 @@ The add it in the stall initializer :
 require 'my_payment_gateway'
 
 Stall.configure do |config|
-  config.shipping.register_gateway :my_payment_gateway, 'MyPaymentGateway'
+  config.payment.register_gateway :my_payment_gateway, 'MyPaymentGateway'
 end
 ```
 
