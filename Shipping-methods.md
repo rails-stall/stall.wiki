@@ -8,12 +8,8 @@ To handle shipping fees in your app, there are existing shippings methods with a
 
 Create a `Stall::Shipping::Calculator` subclass in your app's `lib/` folder, which must define two methods : `#available?` and `#price`.
 
-In those methods, you get access to the cart with the `#cart` method, which will allow those methods to defined their behavior depending on the cart available data.
-
 ```ruby
 class MyShippingCalculator < Stall::Shipping::Calculator
-  register :my_shipping_calculator
-
   def available?
     if cart.shipping_address
       cart.shipping_address.country.in?(['FR', 'GB'])
@@ -32,7 +28,7 @@ The add it in the stall initializer :
 
 ```ruby
 # If the class is not in your app's autoload_paths, require it
-require 'my_shipping_calculator`
+require 'my_shipping_calculator'
 
 Stall.configure do |config|
   config.shipping.register_calculator :my_shipping_calculator, 'MyShippingCalculator'
