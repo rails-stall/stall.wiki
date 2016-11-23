@@ -20,7 +20,7 @@ The add it in the stall initializer :
 
 ```ruby
 # If the class is not in your app's autoload_paths, require it
-require 'my_payment_gateway`
+require 'my_payment_gateway'
 
 Stall.configure do |config|
   config.shipping.register_gateway :my_payment_gateway, 'MyPaymentGateway'
