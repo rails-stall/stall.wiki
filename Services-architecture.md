@@ -14,6 +14,7 @@ The services are the following :
 * [Payment notification](#payment-notification)
 * [Cart payment validation](#cart-payment-validation)
 * [Product list staleness handling](#product-list-staleness-handling)
+* [Shipping notification](#shipping-notification)
 * [Credit usage](#credit-usage)
 * [Cart credit note creation](#cart-credit-note-creation)
 
@@ -42,6 +43,12 @@ It handles cart payment and e-mail notifications that must be sent to the custom
 
 It is called on every cart loading and updating of the cart while it is not paid.
 It works as a hook that allows you to handle posible product prices changes, discount codes staleness and other updates.
+
+### Shipping notification
+
+It is called in the admin panel when you send a shipping notification.  
+It can be overriden to add more fields to the shipping notification modal.  
+It can also be used to automate shipping notifications in your system.
 
 ### Credit usage
 
