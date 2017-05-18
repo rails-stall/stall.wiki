@@ -6,6 +6,10 @@ To handle shipping fees in your app, there are existing shippings methods with a
 
 ## Creating your own
 
+```ruby
+rails g stall:shipping:calculator my_shipping_calculator
+```
+
 Create a `Stall::Shipping::Calculator` subclass in your app's `lib/` folder, which must define two methods : `#available?` and `#price`.
 
 ```ruby
